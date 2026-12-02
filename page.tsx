@@ -353,7 +353,7 @@ export default function Dashboard(){
   <label>يوم ووقت العملية<DateTimePicker value={form.scheduled_at||''} onChange={v=>setForm({...form,scheduled_at:v})} label="يوم ووقت العملية"/></label>
   <label>المقدم<input type="number" min="0" required value={form.deposit_amount??'0'} onChange={e=>setForm({...form,deposit_amount:e.target.value})}/></label>
   <label>طريقة دفع المقدم<select value={form.deposit_payment_method||'cash'} onChange={e=>setForm({...form,deposit_payment_method:e.target.value})}>{Object.entries(paymentLabels).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
-  <div className="span2 modal-actions"><button type="button" className="cancel" onClick={()=>setModal('')}>إلغاء</button><button type="submit" className="add-btn">التالي: تفاصيل العملية ←</button></div>
+  <div className="span2 modal-actions"><button type="button" className="cancel" onClick={()=>setModal('')}>إلغاء</button><button type="submit" className="add-btn">:حفظ التفاصيل</button></div>
  </form>}
  {modal==='operation'&&operationStep===2&&<form onSubmit={saveOperation}>
   <div className="span2 operation-step-indicator"><span>1. بيانات الحجز والمريض</span><b className="active">2. تفاصيل العملية</b></div>
