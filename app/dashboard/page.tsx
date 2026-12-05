@@ -91,6 +91,12 @@ export default function Dashboard(){
     if(ops.data?.length||ledger.data?.length)throw new Error('لا يمكن حذف ملف المريض لأنه مرتبط بعملية زراعة أو حركة مالية. احذف/سوِّ السجلات المرتبطة أولًا للحفاظ على السجل الطبي والمالي.');
     if(imgs.data?.length){const storage=await supabase.storage.from('clinic-patient-images').remove(imgs.data.map((x:Row)=>x.storage_path));if(storage.error)throw new Error(`تعذر حذف صور المريض: ${storage.error.message}`);}
    }
+   // حذف الحركات المالية المرتبطة بهذه العملية تلقائيًا قبل حذف العملية، حتى لا تمنعها علاقة المفتاح الأجنبي.
+   // الربط هنا باستخدام operation_id فقط حتى لا تتأثر أي حركات مالية أخرى تخص المريض.
+   if(table==='operations'){
+    const linkedFinance=await supabase.from('financial_transactions').delete().eq('operation_id',row.id).select('id');
+    if(linkedFinance.error)throw new Error('تعذر حذف الحركات المالية المرتبطة بالعملية: '+linkedFinance.error.message);
+   }
    const result=await supabase.from(table).delete().eq('id',row.id).select('id');
    if(result.error)throw new Error(result.error.message);
    if(!result.data?.length)throw new Error('لم يتم حذف السجل. تحقق من صلاحيات الحساب وسياسة الحذف في قاعدة البيانات.');
